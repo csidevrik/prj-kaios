@@ -1,7 +1,7 @@
 # KaiOS Development Lab — Prerequisites
 
 Guía para replicar un entorno de desarrollo completo para KaiOS desde cero.
-Escrita con base en el Nokia 8110 4G como dispositivo de referencia (KaiOS 2.5).
+Escrita con base en el Nokia 6300 4G como dispositivo de referencia (KaiOS 2.5.4).
 
 ---
 
@@ -17,7 +17,8 @@ Escrita con base en el Nokia 8110 4G como dispositivo de referencia (KaiOS 2.5).
 8. [Instalar una app en el dispositivo](#8-instalar-una-app-en-el-dispositivo)
 9. [Estructura de una app KaiOS](#9-estructura-de-una-app-kaios)
 10. [Herramientas adicionales](#10-herramientas-adicionales)
-11. [Referencias](#11-referencias)
+11. [Reconexión rápida del lab](#11-reconexión-rápida-del-lab)
+12. [Referencias](#12-referencias)
 
 ---
 
@@ -27,7 +28,7 @@ KaiOS corre en teléfonos con teclado físico (feature phones). Para desarrollo 
 
 | Dispositivo | KaiOS | DevTools | Notas |
 |---|---|---|---|
-| Nokia 8110 4G | 2.5 | ✅ Nativo | Dispositivo de referencia más común para dev |
+| Nokia 8110 4G | **2.5.4** | ✅ Nativo | Dispositivo de referencia de este lab |
 | Nokia 3310 4G | 2.5 | ✅ Nativo | |
 | Alcatel 3088 | 2.5 | ✅ Nativo | |
 | Nokia 2780 Flip | 3.1 | ⚠️ Solo con exploit | Requiere JScalated (ver sección de exploits) |
@@ -343,7 +344,51 @@ Alternativa a Firefox 59 para sistemas donde este ya no arranca (macOS Ventura+,
 
 ---
 
-## 11. Referencias
+## 11. Reconexión rápida del lab
+
+El developer mode del Nokia 6300 4G se desactiva solo cuando el teléfono se bloquea o reinicia. Cada vez que quieras desarrollar hay que repetir estos pasos.
+
+### Pasos manuales
+
+**En el teléfono** — marcar desde la pantalla de inicio (no el dialer):
+```
+*#*#33284#*#*
+```
+Debe aparecer el ícono de bug 🐛 en la barra de estado.
+
+**En la terminal:**
+```bash
+kaios-connect
+```
+
+**En WebIDE:** click en **Remote Runtime** → OK.
+
+### Alias `kaios-connect`
+
+Agrega esto a tu `~/.zshrc`:
+
+```bash
+alias kaios-connect='adb kill-server && adb start-server && adb forward tcp:6000 localfilesystem:/data/local/debugger-socket && echo "✓ tunnel active" && adb devices'
+```
+
+Recarga el shell:
+```bash
+source ~/.zshrc
+```
+
+A partir de ahí, cada sesión de desarrollo empieza con:
+```
+*#*#33284#*#*   ← en el teléfono
+kaios-connect   ← en la terminal
+```
+
+### Por qué se desconecta
+
+El developer mode se apaga solo para proteger el dispositivo. No hay forma de hacerlo persistente sin root. El código `*#*#33284#*#*` funciona como toggle: lo activa si está apagado, lo apaga si está encendido.
+
+---
+
+## 12. Referencias
 
 - [KaiOS Developer Portal — OS Environment Setup](https://developer.kaiostech.com/docs/getting-started/env-setup/os-env-setup/)
 - [KaiOS Developer Portal — Development Environment](https://developer.kaiostech.com/docs/getting-started/env-setup/development-env/)

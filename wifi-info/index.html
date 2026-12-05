@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WiFi Info</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="screen">
+
+    <div class="topbar">
+      <span class="topbar-title">◈ WIFI INFO</span>
+      <span id="clock">00:00:00</span>
+    </div>
+
+    <div class="divider">────────────────────────────</div>
+
+    <div class="status-row">
+      <span class="status-icon" id="status-icon">▣</span>
+      <span class="status-ssid" id="ssid">LOADING...</span>
+      <span class="signal-bar" id="signal-bar">░░░░░</span>
+    </div>
+
+    <div class="divider dim">····························</div>
+
+    <div class="grid">
+      <div class="cell">
+        <div class="label">IP ADDRESS</div>
+        <div class="value" id="ip">—</div>
+      </div>
+      <div class="cell">
+        <div class="label">SUBNET MASK</div>
+        <div class="value small" id="mask">—</div>
+      </div>
+      <div class="cell">
+        <div class="label">GATEWAY</div>
+        <div class="value" id="gateway">—</div>
+      </div>
+      <div class="cell">
+        <div class="label">UPDATED</div>
+        <div class="value" id="updated">—</div>
+      </div>
+      <div class="cell full">
+        <div class="label">GATEWAY MAC</div>
+        <div class="value small" id="gw-mac">—</div>
+      </div>
+      <div class="cell full">
+        <div class="label">DEVICE MAC</div>
+        <div class="value small" id="mac">—</div>
+      </div>
+      <div class="cell full">
+        <div class="label">IPv6</div>
+        <div class="value small" id="ipv6">—</div>
+      </div>
+    </div>
+
+    <div class="divider">────────────────────────────</div>
+
+    <div class="bottombar">
+      <span class="key">[⏎]</span><span class="keylabel">refresh</span>
+      <span class="key">[⌫]</span><span class="keylabel">exit</span>
+    </div>
+
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

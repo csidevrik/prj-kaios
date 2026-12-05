@@ -1,0 +1,169 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: #0a0a0a;
+  color: #00ff00;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 11px;
+  width: 240px;
+  height: 320px;
+  overflow: hidden;
+}
+
+/* scanlines */
+body::after {
+  content: '';
+  position: fixed;
+  top: 0; left: 0;
+  width: 240px; height: 320px;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0px, transparent 2px,
+    rgba(0,0,0,0.12) 2px, rgba(0,0,0,0.12) 4px
+  );
+  pointer-events: none;
+  z-index: 100;
+}
+
+.screen {
+  width: 240px;
+  height: 320px;
+  padding: 5px 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+/* ── top bar ── */
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #00ff00;
+  text-shadow: 0 0 6px #00ff00;
+  letter-spacing: 1px;
+  font-size: 10px;
+}
+
+.topbar-title {
+  font-size: 11px;
+  font-weight: bold;
+}
+
+/* ── dividers ── */
+.divider {
+  color: #004400;
+  font-size: 11px;
+  letter-spacing: 0;
+  line-height: 1;
+}
+.divider.dim {
+  color: #002200;
+}
+
+/* ── status row ── */
+.status-row {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 0;
+}
+
+.status-icon {
+  color: #00ff00;
+  text-shadow: 0 0 8px #00ff00;
+  font-size: 13px;
+}
+.status-icon.off {
+  color: #444;
+  text-shadow: none;
+}
+
+.status-ssid {
+  flex: 1;
+  color: #00ff00;
+  text-shadow: 0 0 5px #00ff00;
+  font-size: 12px;
+  font-weight: bold;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  max-width: 130px;
+}
+
+.signal-bar {
+  font-size: 11px;
+  letter-spacing: -1px;
+  color: #00cc00;
+}
+
+/* ── data grid ── */
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5px 6px;
+  flex: 1;
+  padding: 2px 0;
+}
+
+.cell {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.cell.full {
+  grid-column: 1 / -1;
+}
+
+.label {
+  font-size: 8px;
+  color: #005500;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.value {
+  font-size: 12px;
+  color: #00ff00;
+  text-shadow: 0 0 4px #00ff00;
+  letter-spacing: 0.5px;
+}
+
+.value.small {
+  font-size: 9px;
+  letter-spacing: 0;
+}
+
+/* ── bottom bar ── */
+.bottombar {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 9px;
+  color: #004400;
+  padding-top: 1px;
+}
+
+.key {
+  color: #007700;
+}
+
+.keylabel {
+  color: #004400;
+  margin-right: 4px;
+}
+
+/* ── states ── */
+.disconnected .status-ssid {
+  color: #ff4400;
+  text-shadow: 0 0 5px #ff4400;
+}
+.disconnected .status-icon {
+  color: #ff4400;
+  text-shadow: 0 0 5px #ff4400;
+}

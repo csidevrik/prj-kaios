@@ -1,0 +1,21 @@
+{
+  "version": "1.0.0",
+  "name": "WiFi Info",
+  "description": "WiFi connection details with TUI aesthetic",
+  "launch_path": "/index.html",
+  "icons": {
+    "56": "/icons/icon-56.png",
+    "112": "/icons/icon-112.png"
+  },
+  "developer": {
+    "name": "Carlos Sigua M",
+    "url": "https://github.com/prj-kaios"
+  },
+  "permissions": {
+    "wifi-manage": {
+      "description": "Required to read WiFi connection information"
+    }
+  },
+  "default_locale": "en-US",
+  "type": "privileged"
+}

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hello TUI</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="screen">
+
+    <div class="topbar">
+      <span>KAIOS TERM v2.5.4</span>
+      <span class="blink">█</span>
+    </div>
+
+    <div class="divider">────────────────────────────</div>
+
+    <div class="output">
+      <p><span class="prompt">root@nokia:~$</span> ./hello.sh</p>
+      <p class="response"></p>
+      <p class="cursor-line">
+        <span class="prompt">root@nokia:~$</span>
+        <span class="cursor blink">█</span>
+      </p>
+    </div>
+
+    <div class="divider">────────────────────────────</div>
+
+    <div class="statusbar">
+      <span id="time">00:00:00</span>
+      <span>[ OK ]</span>
+    </div>
+
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

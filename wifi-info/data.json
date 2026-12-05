@@ -1,0 +1,12 @@
+{
+  "timestamp": "2026-12-05T13:04:33",
+  "interface": "wlan0",
+  "state": "UP",
+  "ip": "192.169.100.75",
+  "ipv6": "fe80::ce9e:caff:fec2:89e0",
+  "mask": "255.255.255.0",
+  "gateway": "192.169.100.1",
+  "gateway_mac": "30:de:4b:87:55:fb",
+  "mac": "cc:9e:ca:c2:89:e0",
+  "ssid": "CONNECTED"
+}
